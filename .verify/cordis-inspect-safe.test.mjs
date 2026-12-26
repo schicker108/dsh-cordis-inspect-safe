@@ -49,6 +49,12 @@ ok('normalizeInput: null/undefined/empty-string -> undefined', () => {
 })
 ok('normalizeInput: invalid JSON string -> clear error', () =>
   assert.throws(() => normalizeInput('{oops'), /input string is not valid JSON/))
+ok('normalizeInput: non-object JSON strings rejected early (upstream INSPECT_INVALID_INPUT semantics)', () => {
+  assert.throws(() => normalizeInput('42'), /must be a JSON object/)
+  assert.throws(() => normalizeInput('"text"'), /must be a JSON object/)
+  assert.throws(() => normalizeInput('[1,2]'), /must be a JSON object/)
+  assert.deepEqual(normalizeInput('{"a":1}'), { a: 1 })
+})
 
 await okAsync('stringified input reaches the registry as a real object (the bug fix)', async () => {
   queries.length = 0

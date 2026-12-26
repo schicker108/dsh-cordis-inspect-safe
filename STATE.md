@@ -75,11 +75,16 @@ Fix exists on public fork branch `aturzone/deepseek-harness`
 because external PRs are not accepted). **Replied same day** (comment 20777711 —
 diffed the branch, confirmed fix-A alignment, kept the bundle as endorsed interim
 workaround, asked whether the branch targets an upcoming 0.4.0 alpha or the stable
-cut). Retirement trigger is now: the first
-DSH release containing that branch.** Until then the bundle is the endorsed
-workaround and stays (it uses the `cordisInspect` service directly, so the
-list/query unification doesn't affect it). Optional v0.1.1 polish: adopt their
-scalar/array early-reject message. Repo name note: the 404 check predates the push — the repo was then
+cut). **Retirement trigger:** the first DSH release containing that branch.
+Until then the bundle stays as the endorsed workaround (it calls the
+`cordisInspect` service directly, so the 0.4.0 list/query unification does not
+affect it).
+**v0.1.1 (2026-12-26):** adopted the branch's early-reject semantics —
+`normalizeInput` now rejects strings that decode to scalars/arrays with
+"…must be a JSON object…" at the boundary (13/13 checks).
+**Watch:** weekly scheduled task `schedule-1517a233-337e-44ff-9c14-74b448fda733`
+(mon, this session) checks #16655 for replies and the latest release tag for
+`normalizeInspectInput`; on hit it recommends retirement and self-deletes. Repo name note: the 404 check predates the push — the repo was then
 created under exactly that planned name.
 
 

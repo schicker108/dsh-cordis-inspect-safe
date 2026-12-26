@@ -33,9 +33,19 @@ export function normalizeInput(raw) {
     } catch (e) {
       throw new Error(`input string is not valid JSON (${e && e.message ? e.message : e}). Send the query input object itself, or that object JSON-encoded as a string.`)
     }
-    return parsed === null ? undefined : parsed
+    return parsed === null ? undefined : assertJsonObject(parsed)
   }
   return raw
+}
+
+/** Same early rejection as the upstream fix branch (fce52dae83): a JSON string
+ *  must encode an object — scalars and arrays get a direct, actionable message
+ *  instead of the registry's blunt `"input" must be an object`. */
+function assertJsonObject(parsed) {
+  if (typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error('Cordis inspect query input must be a JSON object; a JSON-encoded string must encode an object.')
+  }
+  return parsed
 }
 
 const INPUT_DESCRIPTION = 'Optional query input. Prefer a real JSON object matching the method input schema; a JSON-encoded string of that object is also accepted and decoded. Omit it (or null) for methods that need no input.'

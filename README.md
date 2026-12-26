@@ -42,6 +42,10 @@ Only calls that omit `input` entirely survive (`input ?? {}`), which is why
 - the same object JSON-encoded as a string (decoded here), **or**
 - `null` / `""` (treated as omitted);
 
+a string that parses to a number or array is rejected immediately with a direct
+message — the same semantics as the upstream fix branch
+(`fix/cordis-inspect-json-string-input`, answered on [Discussion #16655](https://github.com/deepseek-ai/deepseek-harness/discussions/16655)).
+
 and its model-visible schema advertises `oneOf: [object, string, null]`, which
 steers providers toward sending a real object in the first place. The catalog
 tool mirrors the built-in `list` so the pair works in any session, not only
