@@ -62,8 +62,21 @@ sources; `git apply --check` + `git apply` both exit 0; regeneration recipe in
 <https://github.com/deepseek-ai/deepseek-harness/discussions/16655> (General) —
 the upstream repo has Issues **disabled**; CONTRIBUTING.md routes bug reports to
 Discussions, so it went there with the full patch inlined as an appendix.
-**Watch that thread for community/maintainer feedback; retire this bundle when a
-fix lands.** Repo name note: the 404 check predates the push — the repo was then
+**ANSWERED same day** (comment 20776609, `aturzone` — presumably team: posts on
+own repo, cites internal tracking #15491, not in public org member list): bug
+confirmed alive on master `22f5e5ba5f` / 0.4.0-alpha.2 where the pair is unified
+into `cordis_inspect` (verified from the shipped master sources: `input:
+{type:'json'}` at index.ts:36 forwarded unchanged); root cause matches ours.
+Fix exists on public fork branch `aturzone/deepseek-harness`
+`fix/cordis-inspect-json-string-input` @ `fce52dae83` (audited: identical
+`oneOf[object,string,null]` + boundary normalization as our fix A, plus typed
+`INSPECT_INVALID_INPUT` that also early-rejects non-object JSON strings/arrays;
+23 files incl. docs + snapshot replays; verified by execution; not merged
+because external PRs are not accepted). **Retirement trigger is now: the first
+DSH release containing that branch.** Until then the bundle is the endorsed
+workaround and stays (it uses the `cordisInspect` service directly, so the
+list/query unification doesn't affect it). Optional v0.1.1 polish: adopt their
+scalar/array early-reject message. Repo name note: the 404 check predates the push — the repo was then
 created under exactly that planned name.
 
 

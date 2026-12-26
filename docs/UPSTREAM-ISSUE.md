@@ -4,6 +4,14 @@
 > [Discussion #16655](https://github.com/deepseek-ai/deepseek-harness/discussions/16655)
 > (category General — the repo disabled Issues; CONTRIBUTING.md routes bug reports
 > to Discussions). Kept here as the source of truth for the patch appendix.
+>
+> **ANSWERED 2026-12-26** ([comment 20776609](https://github.com/deepseek-ai/deepseek-harness/discussions/16655#discussioncomment-20776609)):
+> confirmed alive on master (0.4.0-alpha.2, tools unified into `cordis_inspect`);
+> a fix with our exact `oneOf[object,string,null]` + boundary-normalization design
+> sits on `aturzone/deepseek-harness` branch `fix/cordis-inspect-json-string-input`
+> (`fce52dae83`, publicly auditable, verified by execution, tracked internally as
+> #15491) — unmerged only because the repo accepts no external PRs. Retirement of
+> the workaround bundle now hinges on a **release** carrying that branch.
 
 > Paste-ready as a GitHub issue. All file:line references verified against the
 > published `@deepseek-ai/dsh@0.2.2-rc.5` sources.
