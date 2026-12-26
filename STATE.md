@@ -44,5 +44,15 @@ JSON-string | null/"" (decoded here), model-visible schema advertises
 **Retirement condition:** delete once a DSH release fixes the built-in
 parameter projection/validation (watch upgrade-guide + `inputSchema` shape).
 
-**Publish status:** local `@local` bundle only — no git remote yet; to publish,
-create a repo and follow `_plugins\session-tree\docs\PUBLISHING.md` pattern.
+**Publish status (2026-12-26):** publish-ready but **not pushed** — local git
+repo initialised (`73e8cf2 cordis-inspect-safe 0.1.0`, no remote, clean tree);
+publish metadata in `package.json` (repository/homepage/bugs assume
+`github.com/schicker108/dsh-cordis-inspect-safe`), `LICENSE` MIT,
+`locale/en.json` meta → `docs/DETAIL.md` (image-only `preview.svg`), `icon.svg`,
+`docs/PUBLISHING.md` runbook. `npm pack --dry-run` ships runtime + locale +
+icon + docs + README + LICENSE, excludes `STATE.md`/`.verify/`.
+`docs/UPSTREAM-ISSUE.md` is the paste-ready upstream fix proposal (fix A:
+`oneOf` projection + `execute`-side normalization in `dsh-tool-cordis`; fix B:
+actionable string-vs-object violation text in the validator) — file it upstream
+before pushing, ideally, so retirement is trackable.
+
