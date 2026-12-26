@@ -86,5 +86,10 @@ affect it).
 (mon, this session) checks #16655 for replies and the latest release tag for
 `normalizeInspectInput`; on hit it recommends retirement and self-deletes. Repo name note: the 404 check predates the push — the repo was then
 created under exactly that planned name.
+**Live-refresh boundary (measured):** a fresh subagent right after the toggle still
+received the v0.1.0 registry message for `input:"42"` — the running host process
+serves the module it loaded at startup, so the v0.1.1 boundary message goes live
+with the next host restart. No functional difference meanwhile: valid calls always
+worked; only the edge-case wording of the v0.1.0 process differs.
 
 
