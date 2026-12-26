@@ -53,15 +53,17 @@ Push note: `gh auth setup-git` is now configured; the initial sandboxed push fai
 escalated run. Publish metadata: `package.json` repository/homepage/bugs, MIT,
 `locale/en.json` meta → `docs/DETAIL.md`, `docs/PUBLISHING.md` runbook. `npm pack --dry-run` ships runtime + locale +
 icon + docs + README + LICENSE, excludes `STATE.md`/`.verify/`.
-`docs/UPSTREAM-ISSUE.md` is the paste-ready upstream fix proposal (fix A:
-`oneOf` projection + `execute`-side normalization in `dsh-tool-cordis`; fix B:
-actionable string-vs-object violation text in the validator) — with an
-**apply-verified** `docs/upstream-fix.patch` (3 hunks against the published
-`dsh-tool-cordis@0.2.2-rc.5` sources; `git apply --check` + `git apply` both
-exit 0; regeneration recipe in `_staging\upstream-patch-build\`). File the
-issue upstream before pushing, ideally, so retirement is trackable.
-Repo name `dsh-cordis-inspect-safe` is a PLANNED name only — verified 2026-12-26
-that `github.com/schicker108/dsh-cordis-inspect-safe` returns 404; nobody has
-created it, and no other project/session made it.
+`docs/UPSTREAM-ISSUE.md` is the fix proposal (fix A: `oneOf` projection +
+`execute`-side normalization in `dsh-tool-cordis`; fix B: actionable
+string-vs-object violation text in the validator) — with an **apply-verified**
+`docs/upstream-fix.patch` (3 hunks against the published `dsh-tool-cordis@0.2.2-rc.5`
+sources; `git apply --check` + `git apply` both exit 0; regeneration recipe in
+`_staging\upstream-patch-build\`). **FILED 2026-12-26:**
+<https://github.com/deepseek-ai/deepseek-harness/discussions/16655> (General) —
+the upstream repo has Issues **disabled**; CONTRIBUTING.md routes bug reports to
+Discussions, so it went there with the full patch inlined as an appendix.
+**Watch that thread for community/maintainer feedback; retire this bundle when a
+fix lands.** Repo name note: the 404 check predates the push — the repo was then
+created under exactly that planned name.
 
 

@@ -1,5 +1,10 @@
 # Upstream issue draft — `deepseek-ai/deepseek-harness` (apps/cli)
 
+> **FILED 2026-12-26** as
+> [Discussion #16655](https://github.com/deepseek-ai/deepseek-harness/discussions/16655)
+> (category General — the repo disabled Issues; CONTRIBUTING.md routes bug reports
+> to Discussions). Kept here as the source of truth for the patch appendix.
+
 > Paste-ready as a GitHub issue. All file:line references verified against the
 > published `@deepseek-ai/dsh@0.2.2-rc.5` sources.
 
