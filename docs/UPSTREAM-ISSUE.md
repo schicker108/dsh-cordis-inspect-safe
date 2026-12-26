@@ -128,7 +128,9 @@ function normalizeInspectInput(raw: unknown): Record<string, unknown> | undefine
 ```
 
 Apply from the package root with `git apply upstream-fix.patch` (adjust `-p`
-for the monorepo layout).
+for the monorepo layout). Honest boundary: the patch is **apply-verified, not
+compiled** — the published package carries no toolchain, so type-check and
+tests are exactly what the test plan below asks CI to do after applying.
 
 The typed union also **steers**: with `object|string|null` advertised,
 providers stop inventing the encoding, and the string branch makes the

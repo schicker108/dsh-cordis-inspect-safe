@@ -70,10 +70,21 @@ Bundle tools mount when a session is created — open a new session after instal
 | `index.js` | Host entry: registers both tools over `ctx.tools` + `ctx.cordisInspect` |
 | `cordis.patch.yml` | One `insert:` row mounting `cordis-inspect-safe` |
 | `.verify/cordis-inspect-safe.test.mjs` | Unit test — replays the exact failing encodings (12 checks) |
-| `docs/` | `UPSTREAM-ISSUE.md` + apply-verified `upstream-fix.patch` (proposed core fix), `PUBLISHING.md`, detail page |
+| `docs/` | `UPSTREAM-ISSUE.md` + `upstream-fix.patch` (proposed core fix — apply-verified only, see Verification status), `PUBLISHING.md`, detail page |
 
 ## Verification status
+
+**This bundle (what you install):**
 
 - Unit: 12/12 (`node .verify/cordis-inspect-safe.test.mjs`).
 - Live (see STATE.md): parameterized `Service.listService` with a **stringified**
   input and a Client slot-tree query, executed from real sessions on this host.
+
+**`docs/upstream-fix.patch` (what you do *not* need):** a courtesy proposal for
+the DSH maintainers, shipped so this repo can point at the real fix. It is
+verified to *apply* cleanly to the published 0.2.2-rc.5 sources
+(`git apply --check` → exit 0, 3 hunks) but has **not been compiled or
+type-checked** — that requires the upstream monorepo toolchain, and the issue's
+test plan is what a maintainer runs after applying. Installing this bundle
+applies nothing to your Harness; the patch is documentation, not a runtime
+part of the plugin, and there is no reason to run it against your installation.
