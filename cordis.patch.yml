@@ -1,0 +1,4 @@
+# Tolerant Cordis inspect query tools (root cause + API: README.md).
+- insert:
+    - id: cordis-inspect-safe
+      name: '@local/cordis-inspect-safe'

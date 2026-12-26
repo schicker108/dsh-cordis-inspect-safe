@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300">
+  <rect width="640" height="300" rx="18" fill="#10141b"/>
+
+  <!-- left: the model sends the query input as a stringified blob -->
+  <rect x="36" y="112" width="150" height="76" rx="14" fill="#1e2530" stroke="#64748b" stroke-width="2"/>
+  <circle cx="64" cy="136" r="6" fill="#94a3b8"/>
+  <circle cx="84" cy="136" r="6" fill="#94a3b8"/>
+  <rect x="60" y="156" width="100" height="6" rx="3" fill="#3d4757"/>
+  <rect x="60" y="168" width="72" height="6" rx="3" fill="#3d4757"/>
+
+  <!-- rejected branch: registry says "must be an object" -->
+  <path d="M111 188 L111 226" stroke="#f87171" stroke-width="3" stroke-dasharray="6 6"/>
+  <rect x="56" y="226" width="110" height="44" rx="10" fill="#1e2530"/>
+  <circle cx="82" cy="248" r="12" fill="none" stroke="#f87171" stroke-width="3.5"/>
+  <line x1="73.5" y1="256.5" x2="90.5" y2="239.5" stroke="#f87171" stroke-width="3.5"/>
+  <rect x="102" y="240" width="50" height="6" rx="3" fill="#5b2a30"/>
+  <rect x="102" y="252" width="34" height="6" rx="3" fill="#5b2a30"/>
+
+  <!-- main flow: string blob -> decoder -> structured query -->
+  <path d="M186 150 L236 150" stroke="#2dd4bf" stroke-width="3.5"/>
+  <path d="M236 150 l-10 -6 v12 z" fill="#2dd4bf"/>
+  <rect x="236" y="126" width="48" height="48" rx="10" transform="rotate(45 260 150)" fill="#122a2a" stroke="#2dd4bf" stroke-width="3"/>
+
+  <path d="M294 150 L344 150" stroke="#2dd4bf" stroke-width="3.5"/>
+  <path d="M344 150 l-10 -6 v12 z" fill="#2dd4bf"/>
+
+  <!-- right: inspected registry answered with a structured result -->
+  <rect x="344" y="70" width="252" height="160" rx="14" fill="#1e2530" stroke="#2dd4bf" stroke-width="2"/>
+  <!-- mini slot/contract tree -->
+  <circle cx="392" cy="108" r="8" fill="#2dd4bf"/>
+  <circle cx="368" cy="152" r="7" fill="#7dd3fc"/>
+  <circle cx="416" cy="152" r="7" fill="#7dd3fc"/>
+  <circle cx="392" cy="196" r="7" fill="#7dd3fc"/>
+  <path d="M392 116 L370 145 M392 116 L414 145 M392 116 L392 189" stroke="#64748b" stroke-width="2.4"/>
+  <!-- answered rows -->
+  <rect x="446" y="102" width="126" height="8" rx="4" fill="#3d4757"/>
+  <rect x="446" y="122" width="96" height="8" rx="4" fill="#3d4757"/>
+  <rect x="446" y="150" width="126" height="8" rx="4" fill="#3d4757"/>
+  <rect x="446" y="170" width="110" height="8" rx="4" fill="#3d4757"/>
+  <rect x="446" y="198" width="80" height="8" rx="4" fill="#3d4757"/>
+  <!-- ok badge -->
+  <circle cx="576" cy="92" r="14" fill="#10141b"/>
+  <path d="M569 92 l5 5 l10 -11" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

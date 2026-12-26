@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Cordis Inspect (safe)",
+    "description": "Makes the Harness self-inspection tools usable: two read-only tools, cordis_inspect_list_safe and cordis_inspect_query_safe, that query the live Cordis registry for Service contracts, Event modes, plugin Config schemas and Client UI slot trees — including the parameterized queries the built-in inspect tool cannot run. The built-in cordis_inspect_query declares its query input without a type, so models send it as JSON text and the registry rejects it with \"input must be an object\"; every exact Service contract, single Config schema or single slot-tree lookup fails with that message (0.2.2-rc.5). This bundle accepts the input as a real object, a JSON-encoded string, or omitted, decodes it before the registry sees it, and advertises object|string|null so models send the right shape in the first place. Same registry, same providers, read-only — no new capabilities, no harness files touched. Retire it when upstream fixes the built-in tool's parameter projection.",
+    "detail": "docs/DETAIL.md"
+  }
+}

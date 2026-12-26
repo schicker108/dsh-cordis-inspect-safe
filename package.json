@@ -1,0 +1,28 @@
+{
+  "name": "@local/cordis-inspect-safe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tolerant twin of the built-in Cordis inspect tools: parameterized Service/Event/Config/Slot queries that actually reach the provider — accepts the query input as a real JSON object or a JSON-encoded string, fixing the built-in cordis_inspect_query's \"input must be an object\" dead end.",
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "cordis", "inspection", "diagnostics"],
+  "license": "MIT",
+  "author": "schicker108",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/schicker108/dsh-cordis-inspect-safe.git"
+  },
+  "homepage": "https://github.com/schicker108/dsh-cordis-inspect-safe#readme",
+  "bugs": {
+    "url": "https://github.com/schicker108/dsh-cordis-inspect-safe/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "docs", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node .verify/cordis-inspect-safe.test.mjs"
+  },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}
