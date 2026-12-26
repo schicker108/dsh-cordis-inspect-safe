@@ -59,8 +59,8 @@ Local folder (this machine): Plugins → Add plugin, or
 plugin_manager install_bundle  target: D:/DeepseekHarness/_plugins/cordis-inspect-safe
 ```
 
-Once the repository is published (see `docs/PUBLISHING.md` — prepared, not yet
-pushed): `git+https://github.com/schicker108/dsh-cordis-inspect-safe.git`.
+Published: `git+https://github.com/schicker108/dsh-cordis-inspect-safe.git`
+(Plugins → Add plugin; details in `docs/PUBLISHING.md`).
 Bundle tools mount when a session is created — open a new session after install.
 
 ## Files
