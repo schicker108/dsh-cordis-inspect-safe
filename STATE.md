@@ -72,7 +72,10 @@ Fix exists on public fork branch `aturzone/deepseek-harness`
 `oneOf[object,string,null]` + boundary normalization as our fix A, plus typed
 `INSPECT_INVALID_INPUT` that also early-rejects non-object JSON strings/arrays;
 23 files incl. docs + snapshot replays; verified by execution; not merged
-because external PRs are not accepted). **Retirement trigger is now: the first
+because external PRs are not accepted). **Replied same day** (comment 20777711 —
+diffed the branch, confirmed fix-A alignment, kept the bundle as endorsed interim
+workaround, asked whether the branch targets an upcoming 0.4.0 alpha or the stable
+cut). Retirement trigger is now: the first
 DSH release containing that branch.** Until then the bundle is the endorsed
 workaround and stays (it uses the `cordisInspect` service directly, so the
 list/query unification doesn't affect it). Optional v0.1.1 polish: adopt their
