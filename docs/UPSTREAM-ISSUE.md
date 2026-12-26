@@ -75,46 +75,60 @@ validateJsonSchemaValue(inputSchema, { service: 'sessionPersistence' }, 'input')
 
 The tool that owns the loose parameter should own the normalization. The
 authoring DSL already has `oneOf` (`dsh-tools/src/schema.ts:81`
-`OneOfValueSchemaSpec`), so this is native vocabulary. In `dsh-tool-cordis`
-`src/index.ts`, for the `query` tool:
+`OneOfValueSchemaSpec`, and `type: 'null'` at `:54`), so this is native
+vocabulary. The attached **`upstream-fix.patch`** (generated with `git diff`
+against the published `@deepseek-ai/dsh-tool-cordis@0.2.2-rc.5` sources;
+apply-verified: `git apply --check` and `git apply` both exit `0` on the
+published tree, 3 hunks) does exactly this in `src/index.ts`:
+
+1. **Type the parameter** — the projected model schema gets a real
+   `oneOf:[object,string,null]` instead of the untyped node:
 
 ```diff
--        input: { type: 'json', description: 'Optional query input; it must satisfy the method input schema.' },
-+        input: {
-+          oneOf: [
-+            { type: 'object', additionalProperties: true },
-+            { type: 'string' },
-+            { type: 'null' },
-+          ],
-+          description: 'Optional query input. Prefer a real JSON object matching the method '
-+            + 'input schema; the same object JSON-encoded as a string is also accepted. '
-+            + 'Omit it (or null) for methods that need no input.',
-+        },
+-      input: { type: 'json', description: 'Optional query input; it must satisfy the method input schema.' },
++      input: {
++        oneOf: [
++          { type: 'object', additionalProperties: true },
++          { type: 'string' },
++          { type: 'null' },
++        ],
++        description: 'Optional query input. Prefer a real JSON object matching the method input schema; '
++          + 'the same object JSON-encoded as a string is also accepted and decoded. '
++          + 'Omit it (or null) for methods that need no input.',
++      },
 ```
 
-```diff
--        ctx.cordisInspect.query(args.platform, args.provider, args.method, args.input, requireAgent(exec), exec.signal)
-+        ctx.cordisInspect.query(args.platform, args.provider, args.method,
-+          normalizeInspectInput(args.input), requireAgent(exec), exec.signal)
-```
-
-with a small helper next to the tool definitions:
+2. **Normalize at the Tool boundary** — a new helper plus one call-site change:
 
 ```ts
-/** Providers frequently serialize the nested query input as JSON text; decode
- *  it here so the registry always sees the object its inputSchema declares. */
+/** Providers routinely serialize this Tool's nested `input` argument as JSON text,
+ *  and every Inspect Provider method declares an object `inputSchema`. Decode a
+ *  string encoding here, at the Tool boundary, so the registry always receives the
+ *  object shape its schema validation and `input ?? {}` fallback already assume. */
 function normalizeInspectInput(raw: unknown): Record<string, unknown> | undefined {
-  let value = raw
+  let value: unknown = raw
   if (typeof value === 'string') {
     if (value.trim() === '') return undefined
-    try { value = JSON.parse(value) } catch {
-      throw new Error('"input" string is not valid JSON; send the query input object itself or that object JSON-encoded')
+    try {
+      value = JSON.parse(value)
+    } catch {
+      throw new Error('"input" string is not valid JSON; send the query input object itself, or that object JSON-encoded')
     }
   }
   if (value === null) return undefined
   return value as Record<string, unknown>
 }
 ```
+
+```diff
+         args.method,
+-        args.input,
++        normalizeInspectInput(args.input),
+         requireAgent(exec),
+```
+
+Apply from the package root with `git apply upstream-fix.patch` (adjust `-p`
+for the monorepo layout).
 
 The typed union also **steers**: with `object|string|null` advertised,
 providers stop inventing the encoding, and the string branch makes the

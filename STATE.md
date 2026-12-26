@@ -53,6 +53,13 @@ publish metadata in `package.json` (repository/homepage/bugs assume
 icon + docs + README + LICENSE, excludes `STATE.md`/`.verify/`.
 `docs/UPSTREAM-ISSUE.md` is the paste-ready upstream fix proposal (fix A:
 `oneOf` projection + `execute`-side normalization in `dsh-tool-cordis`; fix B:
-actionable string-vs-object violation text in the validator) — file it upstream
-before pushing, ideally, so retirement is trackable.
+actionable string-vs-object violation text in the validator) — with an
+**apply-verified** `docs/upstream-fix.patch` (3 hunks against the published
+`dsh-tool-cordis@0.2.2-rc.5` sources; `git apply --check` + `git apply` both
+exit 0; regeneration recipe in `_staging\upstream-patch-build\`). File the
+issue upstream before pushing, ideally, so retirement is trackable.
+Repo name `dsh-cordis-inspect-safe` is a PLANNED name only — verified 2026-12-26
+that `github.com/schicker108/dsh-cordis-inspect-safe` returns 404; nobody has
+created it, and no other project/session made it.
+
 

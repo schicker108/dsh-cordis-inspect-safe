@@ -17,8 +17,9 @@ left unexecuted.
 - [ ] `package.json` → `repository`, `homepage`, `bugs` match the repo you create.
       They assume `github.com/schicker108/dsh-cordis-inspect-safe`; change them if
       you use another name or account.
-- [ ] `docs/UPSTREAM-ISSUE.md` is the draft for the upstream fix; consider filing it
-      at `deepseek-ai/deepseek-harness` **before** publishing, so the plugin page can
+- [ ] `docs/UPSTREAM-ISSUE.md` is the draft for the upstream fix (attach
+      `docs/upstream-fix.patch` — apply-verified against 0.2.2-rc.5); file it at
+      `deepseek-ai/deepseek-harness` **before** publishing, so the plugin page can
       reference the open issue.
 
 ## 2. Create the repository and push

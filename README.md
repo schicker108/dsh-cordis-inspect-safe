@@ -70,6 +70,7 @@ Bundle tools mount when a session is created — open a new session after instal
 | `index.js` | Host entry: registers both tools over `ctx.tools` + `ctx.cordisInspect` |
 | `cordis.patch.yml` | One `insert:` row mounting `cordis-inspect-safe` |
 | `.verify/cordis-inspect-safe.test.mjs` | Unit test — replays the exact failing encodings (12 checks) |
+| `docs/` | `UPSTREAM-ISSUE.md` + apply-verified `upstream-fix.patch` (proposed core fix), `PUBLISHING.md`, detail page |
 
 ## Verification status
 
